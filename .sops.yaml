@@ -1,0 +1,15 @@
+# Which key encrypts which file. sops reads this automatically.
+creation_rules:
+  # One KMS key per environment. Whoever IAM lets use a key can read that environment's secrets.
+  - path_regex: \.dev\.yaml$
+    kms: arn:aws:kms:eu-central-1:644789169398:key/1235bddd-1d5d-4517-9b09-9f9d40f0557a
+  - path_regex: \.prod\.yaml$
+    kms: arn:aws:kms:eu-central-1:644789169398:key/e8f7f8b2-6af6-4f4e-b2c3-815bc240ab08
+
+  # Optional Argo CD demo: two recipients, either one can decrypt.
+  # kms: the team edits this file with the dev KMS key, no key file needed.
+  # age: the local kind cluster has no AWS identity, so it decrypts with its own age key.
+  - path_regex: k8s/.*\.enc\.yaml$
+    kms: arn:aws:kms:eu-central-1:644789169398:key/1235bddd-1d5d-4517-9b09-9f9d40f0557a
+    age: age15g00ukdklc7j4y0fzdpqe3gcv0qsgdlj728g9tpajudmsl4lhpxqr83kjy
+    encrypted_regex: ^(data|stringData)$

@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sops-demo
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/ayhansipahi/sops-demo.git
+    targetRevision: HEAD
+    path: k8s/app
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: sops-demo
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

@@ -1,0 +1,16 @@
+# Argo CD, plus what its repo-server needs to decrypt SOPS files with KSOPS.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: argocd
+resources:
+  - https://raw.githubusercontent.com/argoproj/argo-cd/v2.14.9/manifests/install.yaml
+patches:
+  - path: repo-server-ksops.yaml
+  # let kustomize run exec plugins such as ksops
+  - patch: |-
+      apiVersion: v1
+      kind: ConfigMap
+      metadata:
+        name: argocd-cm
+      data:
+        kustomize.buildOptions: --enable-alpha-plugins --enable-exec

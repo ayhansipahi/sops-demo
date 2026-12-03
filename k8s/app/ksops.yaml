@@ -1,0 +1,11 @@
+# KSOPS: a kustomize plugin that runs `sops -d` on the files listed below.
+apiVersion: viaduct.ai/v1
+kind: ksops
+metadata:
+  name: sops-demo
+  annotations:
+    config.kubernetes.io/function: |
+      exec:
+        path: ksops
+files:
+  - secret.enc.yaml
